@@ -15,7 +15,7 @@ require (
 	github.com/aws/smithy-go v1.28.7
 	github.com/blairham/tuikit v0.0.26
 	github.com/blevesearch/bleve/v2 v2.6.1
-	github.com/blevesearch/vellum v1.2.0
+	github.com/blevesearch/vellum v1.2.1
 	github.com/bufbuild/protocompile v0.14.1
 	github.com/charmbracelet/glamour v1.0.0
 	github.com/charmbracelet/log v1.0.0
