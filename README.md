@@ -11,6 +11,10 @@ Interactive TUI for exploring Kafka clusters — like [k9s](https://k9scli.io), 
 
 Built with [Charm](https://charm.sh) (bubbletea, bubbles, lipgloss). Supports SASL (SCRAM-SHA-512, SCRAM-SHA-256, PLAIN, OAUTHBEARER), mTLS, and IAM authentication for AWS MSK.
 
+![k4a tailing a topic's messages](docs/images/messages.png)
+
+More in [docs/screenshots.md](docs/screenshots.md).
+
 ## Install
 
 ### Homebrew
@@ -783,6 +787,13 @@ make check      # vet + test + check-proto + helm-lint (what CI runs)
 ```
 
 Requires Go 1.27+. golangci-lint, gofumpt, goreleaser, and fieldalignment are declared in `go.mod`'s `tool` block — invoke via `go tool <name>`; no separate install needed.
+
+`make screenshots` re-renders `docs/images/` (shown in [docs/screenshots.md](docs/screenshots.md)) with [VHS](https://github.com/charmbracelet/vhs)
+(`brew install vhs`). It starts `hack/demo` — three in-process fake brokers
+(franz-go's kfake) seeded with made-up topics, live and lagging consumer groups,
+ACLs and quotas, on `DEMO_PORT` (19092–19094) — plays `docs/demo/screenshots.tape`
+against it under a throwaway `HOME`, and stops it again. Nothing touches a real
+cluster or your `~/.k4a`.
 
 ## License
 
