@@ -48,7 +48,7 @@ jobs:
       tag: ${{ inputs.tag }}
       snapshot: ${{ inputs.dry-run == true }}
       # blairham/goreleaser, for homebrew_bottles (goreleaser/goreleaser#7342).
-      goreleaser-ref: 6b2bad9d43ac7c6469cd2607a8b79bbbcbbc4b80
+      goreleaser-ref: 0ebf60c04540b2729846e32e44f1fa0322b83202
       images: '["ghcr.io/blairham/k4a-index", "ghcr.io/blairham/k4a-mcp"]'
       charts: '["charts/k4a-index", "charts/k4a-mcp"]'
     secrets:

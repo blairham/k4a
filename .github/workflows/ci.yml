@@ -56,7 +56,7 @@ jobs:
       builder: goreleaser
       # .goreleaser.yaml uses homebrew_bottles, which only blairham/goreleaser
       # parses (goreleaser/goreleaser#7342); release.yml pins the same commit.
-      goreleaser-ref: 6b2bad9d43ac7c6469cd2607a8b79bbbcbbc4b80
+      goreleaser-ref: 0ebf60c04540b2729846e32e44f1fa0322b83202
 
   # The from-source targets `make docker-build` uses, which nothing above
   # builds: on a pull request that changes the Dockerfile (Dependabot's
