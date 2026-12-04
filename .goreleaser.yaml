@@ -192,7 +192,7 @@ homebrew_bottles:
     # A prerelease does not move the formula.
     skip_upload: auto
     test: |
-      system "#{bin}/k4a", "version"
+      system bin/"k4a", "version"
 
 # The tarball the formula's `url` points at, for building from source.
 source:
