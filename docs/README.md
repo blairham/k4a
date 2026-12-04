@@ -41,6 +41,8 @@ packages: `k4a-index` (the shared always-on index, served over gRPC) and
 
 ## Guides
 
+- [`screenshots.md`](screenshots.md) — every TUI view, rendered by
+  `make screenshots` against a made-up demo cluster.
 - [`guides/mcp-setup.md`](guides/mcp-setup.md) — configure k4a's contexts
   (MSK IAM auth) and connect Claude Code (or any MCP client) to the shared
   `k4a-mcp` index over MCP, with a local `k4a mcp` stdio fallback.

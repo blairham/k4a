@@ -13,6 +13,8 @@ Built with [Charm](https://charm.sh) (bubbletea, bubbles, lipgloss). Supports SA
 
 ![k4a tailing a topic's messages](docs/images/messages.png)
 
+More in [docs/screenshots.md](docs/screenshots.md).
+
 ## Install
 
 ### Homebrew
@@ -57,17 +59,6 @@ k4a -b broker:9098 --auth iam --region us-east-1 --profile MyProfile
 # Hide the ASCII logo
 k4a --logoless
 ```
-
-## Screenshots
-
-| | |
-|---|---|
-| ![Topics with partitions, replication and message counts](docs/images/topics.png) | ![A topic's partitions, offsets and retention](docs/images/topic-detail.png) |
-| ![One message, pretty-printed with its headers](docs/images/message-detail.png) | ![Consumer groups with state, members and lag](docs/images/groups.png) |
-| ![A lagging group's committed offsets per partition](docs/images/group-detail.png) | ![The brokers and the controller](docs/images/cluster.png) |
-| ![ACL bindings](docs/images/acls.png) | ![Help: every key the view takes](docs/images/help.png) |
-
-`make screenshots` regenerates all of them — see [Development](#development).
 
 ## Configuration
 
@@ -797,7 +788,7 @@ make check      # vet + test + check-proto + helm-lint (what CI runs)
 
 Requires Go 1.27+. golangci-lint, gofumpt, goreleaser, and fieldalignment are declared in `go.mod`'s `tool` block — invoke via `go tool <name>`; no separate install needed.
 
-`make screenshots` re-renders `docs/images/` with [VHS](https://github.com/charmbracelet/vhs)
+`make screenshots` re-renders `docs/images/` (shown in [docs/screenshots.md](docs/screenshots.md)) with [VHS](https://github.com/charmbracelet/vhs)
 (`brew install vhs`). It starts `hack/demo` — three in-process fake brokers
 (franz-go's kfake) seeded with made-up topics, live and lagging consumer groups,
 ACLs and quotas, on `DEMO_PORT` (19092–19094) — plays `docs/demo/screenshots.tape`

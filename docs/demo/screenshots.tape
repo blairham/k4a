@@ -1,6 +1,12 @@
 # Renders the README screenshots into docs/images. Run through
 # `make screenshots`, which starts the seeded fake cluster (hack/demo) and
 # sets K4A_DEMO_HOME to a throwaway HOME holding its `demo` context.
+#
+# k4a starts under env -i with that HOME and an explicit --config, so no
+# real context, index endpoint, schema registry, AWS profile or KAFKA_*/K4A_*
+# variable from the shell running this can reach it: the only cluster it can
+# see is the fake one.
+
 Set Shell "bash"
 Set FontSize 14
 Set Width 1640
@@ -10,7 +16,7 @@ Set TypingSpeed 0
 Set Theme "Builtin Dark"
 
 Hide
-Type `clear && HOME="$K4A_DEMO_HOME" ./dist/k4a --context demo`
+Type `clear && env -i PATH="$PATH" TERM="$TERM" LANG="$LANG" HOME="$K4A_DEMO_HOME" ./dist/k4a --config "$K4A_DEMO_HOME/.k4a/config.yaml" --context demo`
 Enter
 Sleep 4s
 Show
