@@ -94,6 +94,28 @@ docker-build: ## Build both images from source
 	docker build --target index -t $(IMG_INDEX) .
 	docker build --target mcp -t $(IMG_MCP) .
 
+# The shots show the last release's version, not a dirty dev build, and run
+# k4a under a throwaway HOME so no real ~/.k4a is read or written. The
+# images are quantized to 96 colors (ffmpeg comes with vhs): the dense
+# Messages shot is otherwise over the 500 KB large-file hook.
+DEMO_PORT ?= 19092
+
+.PHONY: screenshots
+screenshots: ## Render docs/images with VHS against a seeded fake cluster (hack/demo)
+	@command -v vhs >/dev/null || { echo "needs vhs: brew install vhs" >&2; exit 1; }
+	go build -ldflags "$(LDFLAGS) -X $(MODULE)/internal/version.Version=$$(git describe --tags --abbrev=0)" -o dist/$(BINARY) ./cmd/k4a
+	go build -o dist/k4a-demo ./hack/demo
+	@home=$$(mktemp -d); mkdir -p $$home/.k4a; \
+	printf 'current-context: demo\ncontexts:\n  demo:\n    brokers: localhost:$(DEMO_PORT)\n    auth: plaintext\n' >$$home/.k4a/config.yaml; \
+	dist/k4a-demo -port $(DEMO_PORT) >$$home/demo.log 2>&1 & pid=$$!; \
+	trap 'kill $$pid 2>/dev/null; rm -rf "$$home"' EXIT; \
+	for i in $$(seq 60); do grep -q '^ready' $$home/demo.log && break; \
+		kill -0 $$pid 2>/dev/null || { cat $$home/demo.log >&2; exit 1; }; sleep 0.5; done; \
+	K4A_DEMO_HOME=$$home vhs docs/demo/screenshots.tape
+	@for f in docs/images/*.png; do \
+		ffmpeg -loglevel error -y -i $$f -vf "split[a][b];[a]palettegen=max_colors=96:reserve_transparent=0[p];[b][p]paletteuse=dither=none" $$f.tmp.png \
+		&& mv $$f.tmp.png $$f; done
+
 # There is no lint target: golangci-lint runs as a pre-commit hook and in CI.
 .PHONY: check
 check: vet test check-proto helm-lint ## What CI's Build and test and Helm chart jobs run

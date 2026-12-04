@@ -24,6 +24,7 @@ make check-proto  # fail if the generated gRPC code is stale
 make helm-lint    # lint and render charts/k4a-index and charts/k4a-mcp
 make docker-build # both images from source (targets index and mcp)
 make fuzz         # each fuzz target for FUZZTIME (default 30s)
+make screenshots  # re-render docs/images with VHS against hack/demo's seeded fake cluster
 ```
 
 There is **no `lint` target**: golangci-lint runs as the pre-commit hook and in CI's Pre-commit job, never by hand. `make check` is what CI runs; push and read CI rather than running it locally.
@@ -69,7 +70,9 @@ internal/
 proto/               # Protobuf source for internal/indexwire/indexv1 (buf)
 schemas/             # Example `k4a produce --schema` files
 charts/              # Helm charts: k4a-index, k4a-mcp
-docs/                # architecture/ and design/ — read before changing an area
+docs/                # architecture/ and design/ — read before changing an area;
+                     # images/ (README screenshots) and demo/screenshots.tape
+hack/demo/           # Seeded in-process kfake cluster for `make screenshots`
 Dockerfile           # Targets `index` and `mcp` (from source) and `*-release` (GoReleaser)
 ```
 
