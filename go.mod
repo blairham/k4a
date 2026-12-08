@@ -12,7 +12,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/athena v1.68.2
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.116.2
 	github.com/aws/aws-sdk-go-v2/service/ssm v1.84.2
-	github.com/aws/smithy-go v1.28.11
+	github.com/aws/smithy-go v1.28.13
 	github.com/blairham/tuikit v0.0.26
 	github.com/blevesearch/bleve/v2 v2.6.4
 	github.com/blevesearch/vellum v1.2.1
