@@ -17,8 +17,8 @@ require (
 	github.com/blevesearch/bleve/v2 v2.6.4
 	github.com/blevesearch/vellum v1.2.1
 	github.com/bufbuild/protocompile v0.14.1
-	github.com/charmbracelet/glamour v1.0.0
-	github.com/charmbracelet/log v1.0.0
+	github.com/charmbracelet/glamour v1.0.1
+	github.com/charmbracelet/log v1.0.1
 	github.com/charmbracelet/x/ansi v0.12.0
 	github.com/hashicorp/cli v1.1.7
 	github.com/jessevdk/go-flags v1.6.1
