@@ -189,6 +189,9 @@ homebrew_bottles:
     homepage: https://github.com/blairham/k4a
     description: Terminal UI for Kafka clusters, in the style of k9s
     license: Apache-2.0
+    # Bottles live on ghcr.io, so Homebrew reads their manifests.
+    bottles:
+      github_packages: blairham/k4a
     # A prerelease does not move the formula.
     skip_upload: auto
     test: |
