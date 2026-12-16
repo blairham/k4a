@@ -48,8 +48,8 @@ jobs:
       tag: ${{ inputs.tag }}
       snapshot: ${{ inputs.dry-run == true }}
       # blairham/goreleaser at goreleaser/goreleaser#7342's head (branch homebrew-bottles,
-      # 2026-12-14), for homebrew_bottles.
-      goreleaser-ref: 2a7f84a356eace3c6eafbe3ad78818d379c171a8
+      # 2026-12-16), for homebrew_bottles.
+      goreleaser-ref: d60769db7ebf6e51a45552c1bc9d84a81a9d672c
       images: '["ghcr.io/blairham/k4a-index", "ghcr.io/blairham/k4a-mcp"]'
       charts: '["charts/k4a-index", "charts/k4a-mcp"]'
     secrets:
