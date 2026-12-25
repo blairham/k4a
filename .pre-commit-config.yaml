@@ -36,21 +36,9 @@ repos:
       # Runs the formatters configured in .golangci.yml.
       - id: golangci-lint-fmt
       # `--new-from-rev HEAD`: reports what you just wrote, not the backlog.
+      # CI runs this same hook through go-pre-commit's pre-commit-ci, which
+      # stages the change on its merge base, so HEAD there is the merge base.
       - id: golangci-lint
-
-      # The same hook, asked the question a CI runner can answer. On a clean
-      # checkout `--new-from-rev HEAD` compares the tree with an identical
-      # HEAD and reports nothing; `--new-from-merge-base` overrides it.
-      # `--fix=false` overrides the entry's `--fix`: a linter that repairs its
-      # own findings on the runner exits 0 over still-broken committed code,
-      # and pre-commit's "files were modified" net cannot see it because the
-      # hook is `pass_filenames: false`. Manual stage: CI asks for it by name
-      # (blairham/.github go-ci.yml); it never runs on a local commit.
-      - id: golangci-lint
-        alias: golangci-lint-new
-        name: golangci-lint (issues this change introduces)
-        stages: [manual]
-        args: [--new-from-merge-base=origin/main, --fix=false]
 
   # Go housekeeping.
   - repo: https://github.com/TekWizely/pre-commit-golang

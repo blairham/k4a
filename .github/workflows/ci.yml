@@ -29,7 +29,7 @@ concurrency:
 jobs:
   ci:
     name: CI
-    uses: blairham/.github/.github/workflows/go-ci.yml@ed30c1599f3dae98165801429893d397069b433c # v0.0.4
+    uses: blairham/.github/.github/workflows/go-ci.yml@2153272b0201b125bdc7e86f60741df1be8a6f6d # v0.0.8
     with:
       # All three binaries, and the generated gRPC code current. The tests
       # include every fuzz target's seed corpus; no Kafka needed.
@@ -37,7 +37,7 @@ jobs:
 
   changes:
     name: Changes
-    uses: blairham/.github/.github/workflows/go-changes.yml@ed30c1599f3dae98165801429893d397069b433c # v0.0.4
+    uses: blairham/.github/.github/workflows/go-changes.yml@2153272b0201b125bdc7e86f60741df1be8a6f6d # v0.0.8
     with:
       filters: '{"dockerfile": ["^Dockerfile$", "^\\.dockerignore$"]}'
 
@@ -50,7 +50,7 @@ jobs:
   image:
     name: Image
     needs: changes
-    uses: blairham/.github/.github/workflows/go-image.yml@ed30c1599f3dae98165801429893d397069b433c # v0.0.4
+    uses: blairham/.github/.github/workflows/go-image.yml@2153272b0201b125bdc7e86f60741df1be8a6f6d # v0.0.8
     with:
       run: ${{ needs.changes.outputs.code == 'true' }}
       builder: goreleaser
@@ -68,7 +68,7 @@ jobs:
     if: >-
       github.event_name == 'schedule' ||
       (github.event_name == 'pull_request' && fromJSON(needs.changes.outputs.matches).dockerfile == 'true')
-    uses: blairham/.github/.github/workflows/go-image.yml@ed30c1599f3dae98165801429893d397069b433c # v0.0.4
+    uses: blairham/.github/.github/workflows/go-image.yml@2153272b0201b125bdc7e86f60741df1be8a6f6d # v0.0.8
     with:
       # Both images, one after the other: the second shares the build stage,
       # so it is mostly cache.

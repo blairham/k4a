@@ -36,7 +36,7 @@ jobs:
       contents: read
       packages: write # the charts on ghcr.io
       id-token: write # keyless cosign
-    uses: blairham/.github/.github/workflows/go-chart.yml@ed30c1599f3dae98165801429893d397069b433c # v0.0.4
+    uses: blairham/.github/.github/workflows/go-chart.yml@2153272b0201b125bdc7e86f60741df1be8a6f6d # v0.0.8
     with:
       tag: ${{ inputs.tag }}
       charts: '["k4a-index", "k4a-mcp"]'
