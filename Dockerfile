@@ -8,7 +8,7 @@
 # GitHub's runners share addresses and get 429s, so CI's required image check
 # builds only the `*-release` stages, which never pull it. The build
 # cross-compiles rather than emulating the target.
-FROM --platform=$BUILDPLATFORM public.ecr.aws/docker/library/golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
+FROM --platform=$BUILDPLATFORM public.ecr.aws/docker/library/golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 ARG TARGETOS TARGETARCH
 ARG VERSION=dev
 WORKDIR /src
