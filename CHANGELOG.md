@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Pre-stable releases (`v0.x.y`) make no API-stability promise -- breaking changes can land in any `v0.x` bump.
 
+## [0.4.0](https://github.com/blairham/k4a/compare/v0.3.0...v0.4.0) (2026-12-25)
+
+
+### Added
+
+* **release:** host the homebrew bottles on GitHub Packages ([#290](https://github.com/blairham/k4a/issues/290)) ([a3ed8f4](https://github.com/blairham/k4a/commit/a3ed8f4d9220e939f3386cd5c1950308642554fc))
+
 ## [0.3.0](https://github.com/blairham/k4a/compare/v0.2.0...v0.3.0) (2026-11-23)
 
 
