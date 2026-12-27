@@ -43,18 +43,17 @@ jobs:
       packages: write # the images and homebrew bottles on ghcr.io
       id-token: write # keyless cosign and provenance signing
       attestations: write # store the provenance in the repository's attestations
-    uses: blairham/.github/.github/workflows/go-release.yml@2153272b0201b125bdc7e86f60741df1be8a6f6d # v0.0.8
+    uses: blairham/.github/.github/workflows/go-release.yml@f94bb921c3a450d85b8eb85c4c60317a3124f6e0 # v0.0.9
     with:
       tag: ${{ inputs.tag }}
       snapshot: ${{ inputs.dry-run == true }}
-      # blairham/goreleaser at goreleaser/goreleaser#7342's head (branch homebrew-bottles,
-      # 2026-12-16), for homebrew_bottles.
-      goreleaser-ref: 5463631fcd3f22f34fc43f3fa39c2755e64460f7
       images: '["ghcr.io/blairham/k4a-index", "ghcr.io/blairham/k4a-mcp"]'
       charts: '["charts/k4a-index", "charts/k4a-mcp"]'
+      # The release app writes the homebrew-tap formula: go-release.yml mints
+      # a short-lived token scoped to blairham/homebrew-tap from it.
+      release-app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
     secrets:
-      # A fine-grained token with contents:write on blairham/homebrew-tap only.
-      HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
       MACOS_SIGN_P12: ${{ secrets.MACOS_SIGN_P12 }}
       MACOS_SIGN_PASSWORD: ${{ secrets.MACOS_SIGN_PASSWORD }}
       MACOS_NOTARY_ISSUER_ID: ${{ secrets.MACOS_NOTARY_ISSUER_ID }}
