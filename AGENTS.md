@@ -516,8 +516,11 @@ when the whole value is `$VAR` or `${VAR}` (see `docs/design/contexts.md`).
   `go-release.yml`, which runs GoReleaser to publish `k4a` archives for
   Linux, macOS and Windows (amd64, arm64), a cosign-signed `checksums.txt`,
   SLSA provenance for the archives, the `k4a` formula (a source build plus
-  bottles of the release binaries, `homebrew_bottles`) in
-  `blairham/homebrew-tap`, and the multi-arch images
+  bottles of the release binaries, `homebrew_bottles`, from the
+  blairham/goreleaser release `go-release.yml` installs) in
+  `blairham/homebrew-tap`, pushed with a token `go-release.yml` mints from
+  the release app (`release.yml` passes `RELEASE_APP_CLIENT_ID` and
+  `RELEASE_APP_PRIVATE_KEY`), and the multi-arch images
   `ghcr.io/blairham/k4a-index` and `ghcr.io/blairham/k4a-mcp`, each signed
   and attested. The notes are the tag's `CHANGELOG.md` section. The release
   refuses to publish when the CHANGELOG has no section for the tag or either

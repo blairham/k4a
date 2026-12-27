@@ -29,7 +29,7 @@ concurrency:
 jobs:
   ci:
     name: CI
-    uses: blairham/.github/.github/workflows/go-ci.yml@2153272b0201b125bdc7e86f60741df1be8a6f6d # v0.0.8
+    uses: blairham/.github/.github/workflows/go-ci.yml@f94bb921c3a450d85b8eb85c4c60317a3124f6e0 # v0.0.9
     with:
       # All three binaries, and the generated gRPC code current. The tests
       # include every fuzz target's seed corpus; no Kafka needed.
@@ -37,7 +37,7 @@ jobs:
 
   changes:
     name: Changes
-    uses: blairham/.github/.github/workflows/go-changes.yml@2153272b0201b125bdc7e86f60741df1be8a6f6d # v0.0.8
+    uses: blairham/.github/.github/workflows/go-changes.yml@f94bb921c3a450d85b8eb85c4c60317a3124f6e0 # v0.0.9
     with:
       filters: '{"dockerfile": ["^Dockerfile$", "^\\.dockerignore$"]}'
 
@@ -50,13 +50,15 @@ jobs:
   image:
     name: Image
     needs: changes
-    uses: blairham/.github/.github/workflows/go-image.yml@2153272b0201b125bdc7e86f60741df1be8a6f6d # v0.0.8
+    uses: blairham/.github/.github/workflows/go-image.yml@f94bb921c3a450d85b8eb85c4c60317a3124f6e0 # v0.0.9
     with:
       run: ${{ needs.changes.outputs.code == 'true' }}
       builder: goreleaser
       # .goreleaser.yaml uses homebrew_bottles, which only blairham/goreleaser
-      # parses (goreleaser/goreleaser#7342); release.yml pins the same commit.
-      goreleaser-ref: 5463631fcd3f22f34fc43f3fa39c2755e64460f7
+      # parses (goreleaser/goreleaser#7342). go-image.yml has no
+      # goreleaser-version input, so this pins the commit of v2.21.0-bh.1, the
+      # release go-release.yml installs for release.yml.
+      goreleaser-ref: e7d7285791de094b58e60ee69a816deb4363c3d2
 
   # The from-source targets `make docker-build` uses, which nothing above
   # builds: on a pull request that changes the Dockerfile (Dependabot's
@@ -68,7 +70,7 @@ jobs:
     if: >-
       github.event_name == 'schedule' ||
       (github.event_name == 'pull_request' && fromJSON(needs.changes.outputs.matches).dockerfile == 'true')
-    uses: blairham/.github/.github/workflows/go-image.yml@2153272b0201b125bdc7e86f60741df1be8a6f6d # v0.0.8
+    uses: blairham/.github/.github/workflows/go-image.yml@f94bb921c3a450d85b8eb85c4c60317a3124f6e0 # v0.0.9
     with:
       # Both images, one after the other: the second shares the build stage,
       # so it is mostly cache.

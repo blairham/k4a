@@ -173,8 +173,10 @@ docker_signs:
 # pours bottles made from the release's darwin and linux k4a binaries, the
 # way homebrew-core ships a CLI: a formula, not a cask, and not a formula
 # that only downloads a prebuilt archive. homebrew_bottles comes from
-# blairham/goreleaser (goreleaser/goreleaser#7342), which release.yml and
-# ci.yml select with goreleaser-ref. homebrew-core has no k4a, so the keg
+# blairham/goreleaser (goreleaser/goreleaser#7342): release.yml runs the
+# release go-release.yml installs, and ci.yml's snapshot builds that release's
+# commit. HOMEBREW_TAP_TOKEN is the short-lived token go-release.yml mints
+# from the release app, not a repository secret. homebrew-core has no k4a, so the keg
 # name is free.
 homebrew_bottles:
   - name: k4a
