@@ -438,10 +438,11 @@ when the whole value is `$VAR` or `${VAR}` (see `docs/design/contexts.md`).
 - Formatting and lint run as **pre-commit hooks**, never by hand (see the
   workspace `AGENTS.md`). golangci-lint v2 is pinned in go.mod's `tool` block
   and in `.pre-commit-config.yaml`; move the two together. Every linter in
-  `.golangci.yml` is on, including goconst, gocritic, gocognit, gocyclo and
-  funlen: split a function that crosses a complexity or length threshold
-  rather than raising the threshold, and keep `//nolint` for flat dispatch
-  switches, with the reason on the directive.
+  `.golangci.yml` is on, including goconst, gocritic, gocognit and funlen
+  (gocognit is the complexity linter; gocyclo is not run): split a function
+  that crosses a complexity or length threshold rather than raising the
+  threshold, and keep `//nolint` for flat dispatch switches, with the reason
+  on the directive.
 - **Formatter**: gofumpt via `go tool gofumpt`; golines at 120 columns; gci
   import groups (standard, default, `prefix(github.com/blairham/k4a)`).
 - **Struct layout**: fieldalignment-optimized (govet). Its fix reorders fields
