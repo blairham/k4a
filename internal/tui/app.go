@@ -371,7 +371,7 @@ func (a *App) splashTimer() tea.Cmd {
 }
 
 // Update handles messages.
-func (a *App) Update(msg tea.Msg) (tea.Model, tea.Cmd) { //nolint:gocyclo,gocognit,funlen // flat message dispatch
+func (a *App) Update(msg tea.Msg) (tea.Model, tea.Cmd) { //nolint:gocognit,funlen // flat message dispatch
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
 		a.width = msg.Width

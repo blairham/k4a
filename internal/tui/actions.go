@@ -140,7 +140,7 @@ var writeActions = map[string]bool{
 	"confirm_delete_group":   true,
 }
 
-func (a *App) handleAction(action, param string) (tea.Model, tea.Cmd) { //nolint:gocyclo,funlen // flat action dispatch
+func (a *App) handleAction(action, param string) (tea.Model, tea.Cmd) { //nolint:funlen // flat action dispatch
 	if a.readonly && writeActions[action] {
 		a.errFlash = msgReadonly
 		return a, nil
